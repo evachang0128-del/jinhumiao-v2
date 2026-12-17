@@ -21,7 +21,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
      捲動/停輪/FG 全程同一底色不閃白，欄內無水平線、無格子邊界 */
   --col-bg:#fdf3d7;
   /* 中獎回紋環大小／光暈倍率（版面區／版面編輯滑桿可調，存裝置） */
-  --ring-scale:1.25;
+  --ring-scale:0.4;
   --ring-img-w:356%;
   --ring-glow-b1:2.16px;--ring-glow-b2:6.3px;
   --ring-glow-a1:.547;--ring-glow-a2:.367;
@@ -1085,17 +1085,17 @@ body.editing .fg-x10.ed-selected{pointer-events:auto}
         <div class="ring-sample" aria-hidden="true"><div class="win-ring"><img src="assets/win-ring.svg" alt="" draggable="false"><i class="ring-halo-in" aria-hidden="true"></i><i class="ring-brush-in" aria-hidden="true"></i></div></div>
         <div class="ring-sliders">
           <div class="dance-row"><label for="ringScale">回紋環大小</label>
-            <input type="range" id="ringScale" min="40" max="180" step="1" value="125">
-            <output id="ringScaleVal">125%</output></div>
+            <input type="range" id="ringScale" min="40" max="180" step="1" value="40">
+            <output id="ringScaleVal">40%</output></div>
           <div class="dance-row"><label for="ringOutSize">光暈外圈大小</label>
-            <input type="range" id="ringOutSize" min="60" max="320" step="1" value="60">
-            <output id="ringOutSizeVal">60%</output></div>
+            <input type="range" id="ringOutSize" min="60" max="320" step="1" value="273">
+            <output id="ringOutSizeVal">273%</output></div>
           <div class="dance-row"><label for="ringOutK">光暈外圈強度</label>
-            <input type="range" id="ringOutK" min="0" max="100" step="1" value="72">
-            <output id="ringOutKVal">72%</output></div>
+            <input type="range" id="ringOutK" min="0" max="100" step="1" value="92">
+            <output id="ringOutKVal">92%</output></div>
           <div class="dance-row"><label for="ringInSize">光暈內圈大小</label>
-            <input type="range" id="ringInSize" min="60" max="320" step="1" value="76">
-            <output id="ringInSizeVal">76%</output></div>
+            <input type="range" id="ringInSize" min="60" max="320" step="1" value="212">
+            <output id="ringInSizeVal">212%</output></div>
           <div class="dance-row"><label for="ringInK">光暈內圈強度</label>
             <input type="range" id="ringInK" min="0" max="100" step="1" value="60">
             <output id="ringInKVal">60%</output></div>
@@ -1168,17 +1168,17 @@ body.editing .fg-x10.ed-selected{pointer-events:auto}
       <div class="ring-sample" aria-hidden="true"><div class="win-ring"><img src="assets/win-ring.svg" alt="" draggable="false"><i class="ring-halo-in" aria-hidden="true"></i><i class="ring-brush-in" aria-hidden="true"></i></div></div>
       <div class="ring-sliders">
         <div class="dance-row"><label for="edRingScale">回紋環大小</label>
-          <input type="range" id="edRingScale" min="40" max="180" step="1" value="125">
-          <output id="edRingScaleVal">125%</output></div>
+          <input type="range" id="edRingScale" min="40" max="180" step="1" value="40">
+          <output id="edRingScaleVal">40%</output></div>
         <div class="dance-row"><label for="edRingOutSize">光暈外圈大小</label>
-          <input type="range" id="edRingOutSize" min="60" max="320" step="1" value="60">
-          <output id="edRingOutSizeVal">60%</output></div>
+          <input type="range" id="edRingOutSize" min="60" max="320" step="1" value="273">
+          <output id="edRingOutSizeVal">273%</output></div>
         <div class="dance-row"><label for="edRingOutK">光暈外圈強度</label>
-          <input type="range" id="edRingOutK" min="0" max="100" step="1" value="72">
-          <output id="edRingOutKVal">72%</output></div>
+          <input type="range" id="edRingOutK" min="0" max="100" step="1" value="92">
+          <output id="edRingOutKVal">92%</output></div>
         <div class="dance-row"><label for="edRingInSize">光暈內圈大小</label>
-          <input type="range" id="edRingInSize" min="60" max="320" step="1" value="76">
-          <output id="edRingInSizeVal">76%</output></div>
+          <input type="range" id="edRingInSize" min="60" max="320" step="1" value="212">
+          <output id="edRingInSizeVal">212%</output></div>
         <div class="dance-row"><label for="edRingInK">光暈內圈強度</label>
           <input type="range" id="edRingInK" min="0" max="100" step="1" value="60">
           <output id="edRingInKVal">60%</output></div>
@@ -2693,9 +2693,10 @@ try{ localStorage.removeItem("jinhumiao-v2-ring-scale-20261217c");
      localStorage.removeItem("jinhumiao-v2-ring-glow-20261217g");
      localStorage.removeItem("jinhumiao-v2-ring-halo-size-20261217");
      localStorage.removeItem("jinhumiao-v2-ring-glow-20261217h"); }catch(e){}
-var ringScale=1.25;
-var HALO_DEFAULTS={outSize:60,outK:0.72,inSize:76,inK:0.6};
-var halo={outSize:60,outK:0.72,inSize:76,inK:0.6};
+/* 2026-12-17 Chou 手調定版：回紋環 40%、外光暈 273/0.92、內光暈 212/0.6 */
+var ringScale=0.4;
+var HALO_DEFAULTS={outSize:273,outK:0.92,inSize:212,inK:0.6};
+var halo={outSize:273,outK:0.92,inSize:212,inK:0.6};
 try{
   var _rs=parseFloat(localStorage.getItem(RING_KEY));
   if(isFinite(_rs)) ringScale=Math.min(1.8,Math.max(0.4,_rs));

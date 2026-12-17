@@ -1,0 +1,13 @@
+# GitLab Pages：把整個資料夾原樣發布成靜態網頁
+pages:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - mkdir -p .public
+    - cp -r $(ls -A | grep -v -e '^\.git$' -e '^\.public$') .public/
+    - mv .public public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
